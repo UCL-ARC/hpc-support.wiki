@@ -1,6 +1,9 @@
 ⚠️ This page is a work in progress ⚠️
 
-RC maintains a catalog of research software modules that are centrally avalable to researchers working on the clusters. This article documents the workflow for manually updating, building, installing, and registering new software modules. Build scripts are updated or written from scratch at the request of researchers on the clusters; these requests are documented as issues in the [UCL-RITS/rcps-buildscripts](https://github.com/UCL-RITS/rcps-buildscripts) repository.
+RC maintains a catalog of research software modules that are centrally avalable to researchers working on the clusters.
+Build scripts are updated or written from scratch at the request of researchers on the clusters; these requests are documented as issues in the [UCL-RITS/rcps-buildscripts](https://github.com/UCL-RITS/rcps-buildscripts) repository.
+
+This article documents the workflow for manually updating, building, installing, and registering new software modules. 
 
 ## Related Resources
 
@@ -10,7 +13,7 @@ RC maintains a catalog of research software modules that are centrally avalable 
 
 ## Workflow
 
-### Developing a build script
+### Developing a Build Script
 
 - Reference application documentation
 - reference existing UCL-ARC/RC build scripts
@@ -21,7 +24,7 @@ RC maintains a catalog of research software modules that are centrally avalable 
     - commit the new script
     - push to the buildscripts repo
 
-### Testing the compiled software
+### Testing the Compiled Software
 
 - create the executable by running the build script
 - create a job script to test the executable
@@ -32,13 +35,14 @@ RC maintains a catalog of research software modules that are centrally avalable 
         - options that need to be set at the command line
         - these need to be explained in the description section of the modulefile
 
-### Releasing the new executable
+### Releasing the Compiled Software
 
 - move the executable into `/shared/ucl/apps/<app name>/<version>`
 - create or edit the generated modulefile
 - add it to the modulefiles repo
 - pull the modulefiles repo to the cluster
     - Use the `/shared/ucl/apps/update_modules` script
+- When appropriate, notify the user mailing list(s) and close the related issues in the [UCL-RITS/rcps-buildscripts](https://github.com/UCL-RITS/rcps-buildscripts) repository and in RemedyForce.
 
 ## Definition of Done
 

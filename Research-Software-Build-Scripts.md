@@ -10,7 +10,7 @@ RC maintains a catalog of research software modules that are centrally avalable 
 
 ## Workflow
 
-### Developing and testing a build script
+### Developing a build script
 
 - Reference application documentation
 - reference existing UCL-ARC/RC build scripts
@@ -21,7 +21,7 @@ RC maintains a catalog of research software modules that are centrally avalable 
     - commit the new script
     - push to the buildscripts repo
 
-### Releasing the new executable
+### Testing the compiled software
 
 - create the executable by running the build script
 - create a job script to test the executable
@@ -30,6 +30,10 @@ RC maintains a catalog of research software modules that are centrally avalable 
     - submit a job and make note of any gotchas
         - environment variables
         - options that need to be set at the command line
+        - these need to be explained in the description section of the modulefile
+
+### Releasing the new executable
+
 - move the executable into `/shared/ucl/apps/<app name>/<version>`
 - create or edit the generated modulefile
 - add it to the modulefiles repo

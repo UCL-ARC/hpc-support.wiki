@@ -1,6 +1,6 @@
 ⚠️ This page is a work in progress ⚠️
 
-RC maintains a catalog of research software modules that are centrally avalable to researchers working on the clusters.
+RC maintains a catalog of research software modules that are centrally available to researchers working on the clusters.
 Build scripts are updated or written from scratch at the request of researchers; these requests are documented as issues in the [UCL-RITS/rcps-buildscripts](https://github.com/UCL-RITS/rcps-buildscripts) repository.
 
 This article documents the workflow for manually updating, building, installing, and registering new software modules. 
@@ -17,7 +17,8 @@ This article documents the workflow for manually updating, building, installing,
 
 Software is installed on the clusters using bash scripts.
 A new build script may be developed based on existing scripts in the repository for different versions of the same software, or for different software with a similar installation process.
-For development, reference the installation instructions provided by the software documentation, which should be linked to from the corresponding issue in the [UCL-RITS/rcps-buildscripts](https://github.com/UCL-RITS/rcps-buildscripts) repository.
+For development, reference the installation instructions provided by the software documentation.
+Links to the documentation should be provided from the corresponding issue in the [UCL-RITS/rcps-buildscripts](https://github.com/UCL-RITS/rcps-buildscripts) repository.
 When running and testing build scripts on the clusters, do so as `ccspapp` to access source code and licenses.
 
 Several tools have been developed to generate modulefiles semi-automatically during the installation.
@@ -29,7 +30,7 @@ for i in ${includes_dir:-$(dirname $0 2>/dev/null)/includes}/{module_maker,requi
 
 The outline of a build script is generally:
 
-1. Environment setup: load modules for software dependancies; create variables that will be used throughout the script, e.g. for licenses, versions, and source code.
+1. Environment setup: load modules for software dependancies; create variables that will be used throughout the script, for example, the names of licenses, versions, and source code.
 2. File setup: create a directory to build the software in, obtain the source code, and store it in the build directory
 3. Pre-build: unpack the source code and obtain files needed to compile the software, for example, Makefiles for the cluster architecture
 4. Build: run the appropriate compilation tool, for example, `make` with appropriate command line options

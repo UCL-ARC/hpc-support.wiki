@@ -20,6 +20,13 @@ A new build script may be developed based on existing scripts in the repository 
 For development, reference the installation instructions provided by the software documentation, which should be linked to from the corresponding issue in the [UCL-RITS/rcps-buildscripts](https://github.com/UCL-RITS/rcps-buildscripts) repository.
 When running and testing build scripts on the clusters, do so as `ccspapp` to access source code and licenses.
 
+Several tools have been developed to generate modulefiles semi-automatically during the installation.
+They are documented under [UCL-RITS/rcps-buildscripts/includes](https://github.com/UCL-RITS/rcps-buildscripts/tree/ccc38bed942d448fd13d3bc0e0a3cba7da143aa0/includes).
+They can be made available in a script with the following incantation:
+```
+for i in ${includes_dir:-$(dirname $0 2>/dev/null)/includes}/{module_maker,require,tools}_inc.sh; do . $i; done
+```
+
 The outline of a build script is generally:
 
 1. Environment setup: load modules for software dependancies; create variables that will be used throughout the script, e.g. for licenses, versions, and source code.

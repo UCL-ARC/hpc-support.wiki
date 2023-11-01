@@ -13,7 +13,7 @@ TO-DO:
 
 
 RC maintains a catalog of research software modules that are centrally available to researchers working on the clusters.
-Build scripts are updated or written from scratch at the request of researchers; these requests are documented as issues in the [UCL-RITS/rcps-buildscripts](https://github.com/UCL-RITS/rcps-buildscripts) repository.
+Software is updated or installed at the request of researchers; these requests are documented as issues in the [UCL-RITS/rcps-buildscripts](https://github.com/UCL-RITS/rcps-buildscripts) repository.
 
 This article documents the workflow for manually updating, building, installing, and registering new software modules. 
 
@@ -33,6 +33,12 @@ For development, reference the installation instructions provided by the softwar
 Links to the documentation should be provided from the corresponding issue in the [UCL-RITS/rcps-buildscripts](https://github.com/UCL-RITS/rcps-buildscripts) repository.
 When running and testing build scripts on the clusters, do so as `ccspapp` to access source code and licenses.
 
+In practice, the development process may work like this:
+1. Clone the [UCL-RITS/rcps-buildscripts](https://github.com/UCL-RITS/rcps-buildscripts) repository
+2. Develop a new script
+3. Commit the new script
+4. Push the committed changes back to the repository on Github
+
 Several tools have been developed to generate modulefiles semi-automatically during the installation.
 They are documented under [UCL-RITS/rcps-buildscripts/includes](https://github.com/UCL-RITS/rcps-buildscripts/tree/ccc38bed942d448fd13d3bc0e0a3cba7da143aa0/includes).
 They can be made available in a script with the following incantation:
@@ -48,13 +54,6 @@ The outline of a build script is generally:
 4. Build: run the appropriate compilation tool, for example, `make` with appropriate command line options
 5. Post-build: store the compiled application under `/shared/ucl/apps/<APP_NAME>/<APP_VERSION>`
 6. Clean up: delete any temporary files created during the process
-
-In practice, the development process may work like this:
-
-1. Clone the [UCL-RITS/rcps-buildscripts](https://github.com/UCL-RITS/rcps-buildscripts) repository
-2. Develop a new script
-3. Commit the new script
-4. Push the committed changes back to the repository on Github
 
 ### Testing the Compiled Software
 

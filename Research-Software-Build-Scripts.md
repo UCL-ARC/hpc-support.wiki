@@ -9,7 +9,7 @@ This article documents the workflow for manually updating, building, installing,
 
 - [UCL-RITS/rcps-buildscripts](https://github.com/UCL-RITS/rcps-buildscripts)
 - [UCL-RITS/rcps-modulefiles](https://github.com/UCL-RITS/rcps-modulefiles)
-- [UCL RC User Documentation](https://www.rc.ucl.ac.uk/docs/Installed_Software_Lists/module-packages/)
+- [UCL RC User Documentation/Installed Software](https://www.rc.ucl.ac.uk/docs/Installed_Software_Lists/module-packages/)
 
 ## Workflow
 

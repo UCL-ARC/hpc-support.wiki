@@ -59,8 +59,8 @@ Create a script to submit a job using the new software.
 The software documentation may provide instructions for testing or benchmarking the software.
 For new versions of old software, check the [Software Guides](https://www.rc.ucl.ac.uk/docs/Software_Guides/Other_Software/) in the user documentation for example scripts.
 
-Make note of the modules that must be loaded, environment variables that need to be set, and options that need to be set at the command line to run the software.
-These need to be incorporated into the modulefile.
+Make note of the required resources, the modules that must be loaded, environment variables that need to be set, and options that need to be set at the command line to run the software.
+These may need to be incorporated into the modulefile or the user documentation.
 
 ### Releasing the Compiled Software
 

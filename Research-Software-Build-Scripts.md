@@ -32,6 +32,13 @@ In practice, the development process may work like this:
 Several tools have been developed to generate modulefiles semi-automatically during the installation.
 They are documented under [UCL-RITS/rcps-buildscripts/includes](https://github.com/UCL-RITS/rcps-buildscripts/tree/ccc38bed942d448fd13d3bc0e0a3cba7da143aa0/includes).
 They can be made available in a script with the following incantation:
+
+```
+for i in ${includes_dir}/${list_of_scripts}; do . $i; done
+```
+
+For example,
+
 ```
 for i in ${includes_dir:-$(dirname $0 2>/dev/null)/includes}/{module_maker,require,tools}_inc.sh; do . $i; done
 ```
@@ -47,14 +54,13 @@ The outline of a build script is generally:
 
 ### Testing the Compiled Software
 
-- create the executable by running the build script
-- create a job script to test the executable
-    - reference the documentation
-    - the developer may provide useful tests
-    - submit a job and make note of any gotchas
-        - environment variables
-        - options that need to be set at the command line
-        - these need to be explained in the description section of the modulefile
+After the software is compiled it should be tested on the compute nodes.
+Create a script to submit a job using the new software.
+The software documentation may provide instructions for testing or benchmarking the software.
+For new versions of old software, check the [Software Guides](https://www.rc.ucl.ac.uk/docs/Software_Guides/Other_Software/) in the user documentation for example scripts.
+
+Make note of the modules that must be loaded, environment variables that need to be set, and options that need to be set at the command line to run the software.
+These need to be incorporated into the modulefile.
 
 ### Releasing the Compiled Software
 

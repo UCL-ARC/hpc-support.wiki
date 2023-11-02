@@ -52,6 +52,8 @@ The outline of a build script is generally:
 5. **Post-build:** store the compiled application under `/shared/ucl/apps/<APP_NAME>/<APP_VERSION>`
 6. **Clean up:** delete any temporary files created during the process
 
+A [blank example script](https://github.com/UCL-RITS/rcps-buildscripts/blob/ccc38bed942d448fd13d3bc0e0a3cba7da143aa0/blank) is provided.
+
 ### Testing the Compiled Software
 
 After the software is compiled it should be tested on the compute nodes.

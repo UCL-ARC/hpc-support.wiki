@@ -70,7 +70,8 @@ After the newly compiled software has been validated, it is ready to be packaged
 
 Ensure that the executable is stored under the appropriate directory, usually `/shared/ucl/apps/<app name>/<version>`.
 If the [`module_maker`](https://github.com/UCL-RITS/rcps-buildscripts/tree/ccc38bed942d448fd13d3bc0e0a3cba7da143aa0/includes) tool was used in the build script, then a partially-filled modulefile will have been generated during the installation.
-If not, write a new modulefile following [this template]().
+If not, write a new modulefile following prior examples.
+Modulefile documentation is available at `/shared/ucl/apps/modules/3.2.6/Modules/3.2.6/man/man4`.
 
 To release the new software, register the modulefile.
 Clone the [UCL-RITS/rcps-modulefiles](https://github.com/UCL-RITS/rcps-modulefiles) repository, then add the new modulefile under the appropriate directory and commit the changes.

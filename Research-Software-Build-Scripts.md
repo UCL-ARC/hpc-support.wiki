@@ -5,7 +5,7 @@
 RC maintains a catalog of research software modules that are centrally available to researchers working on the clusters.
 Software is updated or installed at the request of researchers; these requests are documented as issues in the [UCL-RITS/rcps-buildscripts](https://github.com/UCL-RITS/rcps-buildscripts) repository.
 
-This article documents the workflow for manually updating, building, installing, and registering new software modules. 
+This article documents the workflow for manually updating, building, and installing new software, as well as registering it as a new module.
 
 ## Related Resources
 
@@ -18,7 +18,7 @@ This article documents the workflow for manually updating, building, installing,
 ### Developing a Build Script
 
 Software is installed on the clusters using bash scripts.
-A new build script may be developed based on existing scripts in the repository for different versions of the same software, or for different software with a similar installation process.
+A new build script may be developed based on existing scripts in the [UCL-RITS/rcps-buildscripts](https://github.com/UCL-RITS/rcps-buildscripts) repository for different versions of the same software, or for different software with a similar installation process.
 For development, reference the installation instructions provided by the software documentation.
 Links to the documentation should be provided from the corresponding issue in the [UCL-RITS/rcps-buildscripts](https://github.com/UCL-RITS/rcps-buildscripts) repository.
 When running and testing build scripts on the clusters, do so as `ccspapp` to access source code and licenses.
@@ -37,7 +37,7 @@ They can be made available in a script with the following incantation:
 for i in ${includes_dir}/${list_of_scripts}; do . $i; done
 ```
 
-For example,
+For example, in a script located in the top level of an instance of the [UCL-RITS/rcps-buildscripts](https://github.com/UCL-RITS/rcps-buildscripts) directory,
 
 ```
 for i in ${includes_dir:-$(dirname $0 2>/dev/null)/includes}/{module_maker,require,tools}_inc.sh; do . $i; done
@@ -45,7 +45,7 @@ for i in ${includes_dir:-$(dirname $0 2>/dev/null)/includes}/{module_maker,requi
 
 The outline of a build script is generally:
 
-1. **Environment setup:** load modules for software dependancies; create variables that will be used throughout the script, for example, the names of licenses, versions, and source code.
+1. **Environment setup:** load modules for software dependancies; create variables that will be used throughout the script, for example, the names of licenses, versions, and source code
 2. **File setup:** create a directory to build the software in, obtain the source code, and store it in the build directory
 3. **Pre-build:** unpack the source code and obtain files needed to compile the software, for example, Makefiles for the cluster architecture
 4. **Build:** run the appropriate compilation tool, for example, `make` with appropriate command line options
@@ -71,7 +71,7 @@ After the newly compiled software has been validated, it is ready to be packaged
 Ensure that the executable is stored under the appropriate directory, usually `/shared/ucl/apps/<app name>/<version>`.
 If the [`module_maker`](https://github.com/UCL-RITS/rcps-buildscripts/tree/ccc38bed942d448fd13d3bc0e0a3cba7da143aa0/includes) tool was used in the build script, then a partially-filled modulefile will have been generated during the installation.
 If not, write a new modulefile following prior examples.
-Modulefile documentation is available at `/shared/ucl/apps/modules/3.2.6/Modules/3.2.6/man/man4`.
+Modulefile documentation is available at `/shared/ucl/apps/modules/3.2.6/Modules/3.2.6/man/man4/modulefile.4`.
 
 To release the new software, register the modulefile.
 Clone the [UCL-RITS/rcps-modulefiles](https://github.com/UCL-RITS/rcps-modulefiles) repository, then add the new modulefile under the appropriate directory and commit the changes.

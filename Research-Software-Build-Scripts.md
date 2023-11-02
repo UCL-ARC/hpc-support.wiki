@@ -64,12 +64,20 @@ These may need to be incorporated into the modulefile or the user documentation.
 
 ### Releasing the Compiled Software
 
-- move the executable into `/shared/ucl/apps/<app name>/<version>`
-- create or edit the generated modulefile
-- add it to the modulefiles repo
-- pull the modulefiles repo to the cluster
-    - Use the `/shared/ucl/apps/update_modules` script
-- When appropriate, notify the user mailing list(s) and close the related issues in the [UCL-RITS/rcps-buildscripts](https://github.com/UCL-RITS/rcps-buildscripts) repository and in RemedyForce.
+After the newly compiled software has been validated, it is ready to be packaged as a module and released centrally to researchers on the cluster.
+
+Ensure that the executable is stored under the appropriate directory, usually `/shared/ucl/apps/<app name>/<version>`.
+If the [`module_maker`](https://github.com/UCL-RITS/rcps-buildscripts/tree/ccc38bed942d448fd13d3bc0e0a3cba7da143aa0/includes) tool was used in the build script, then a partially-filled modulefile will have been generated during the installation.
+If not, write a new modulefile following [this template]().
+
+To release the new software, register the modulefile.
+Clone the [UCL-RITS/rcps-modulefiles](https://github.com/UCL-RITS/rcps-modulefiles) repository, then add the new modulefile under the appropriate directory and commit the changes.
+Push the repository back to Github.
+Then use the [`/shared/ucl/apps/update_modules`](https://github.com/UCL-RITS/rcps-cluster-scripts/blob/master/update_modules) script to update the modules registry on the cluster.
+
+After the software is released, update or close the corresponding issue from the [UCL-RITS/rcps-buildscripts](https://github.com/UCL-RITS/rcps-buildscripts) repository.
+Update or close any related support tickets.
+Notify the cluster users mailing list if appropriate, for example if the new software breaks or alters previous functionality.
 
 ## Definition of Done
 

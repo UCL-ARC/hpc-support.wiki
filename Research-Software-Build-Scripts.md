@@ -81,6 +81,8 @@ Then use the [`/shared/ucl/apps/update_modules`](https://github.com/UCL-RITS/rcp
 After the software is released, update or close the corresponding issue from the [UCL-RITS/rcps-buildscripts](https://github.com/UCL-RITS/rcps-buildscripts) repository.
 Update or close any related support tickets.
 Notify the cluster users mailing list if appropriate, for example if the new software breaks or alters previous functionality.
+The [General Software List](https://www.rc.ucl.ac.uk/docs/Installed_Software_Lists/module-packages/) in the user documentation is updated automatically from the module registry.
+However, other documentation such as example job submission scripts needs to be created manually.
 
 ## Definition of Done
 

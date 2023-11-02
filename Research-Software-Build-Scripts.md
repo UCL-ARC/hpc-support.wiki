@@ -24,8 +24,8 @@ Links to the documentation should be provided from the corresponding issue in th
 When running and testing build scripts on the clusters, do so as `ccspapp` to access source code and licenses.
 
 In practice, the development process may work like this:
-1. Clone the [UCL-RITS/rcps-buildscripts](https://github.com/UCL-RITS/rcps-buildscripts) repository
-2. Develop a new script
+1. Clone the [UCL-RITS/rcps-buildscripts](https://github.com/UCL-RITS/rcps-buildscripts) repository onto the cluster
+2. Develop and test a new script
 3. Commit the new script
 4. Push the committed changes back to the repository on Github
 
@@ -45,12 +45,12 @@ for i in ${includes_dir:-$(dirname $0 2>/dev/null)/includes}/{module_maker,requi
 
 The outline of a build script is generally:
 
-1. Environment setup: load modules for software dependancies; create variables that will be used throughout the script, for example, the names of licenses, versions, and source code.
-2. File setup: create a directory to build the software in, obtain the source code, and store it in the build directory
-3. Pre-build: unpack the source code and obtain files needed to compile the software, for example, Makefiles for the cluster architecture
-4. Build: run the appropriate compilation tool, for example, `make` with appropriate command line options
-5. Post-build: store the compiled application under `/shared/ucl/apps/<APP_NAME>/<APP_VERSION>`
-6. Clean up: delete any temporary files created during the process
+1. **Environment setup:** load modules for software dependancies; create variables that will be used throughout the script, for example, the names of licenses, versions, and source code.
+2. **File setup:** create a directory to build the software in, obtain the source code, and store it in the build directory
+3. **Pre-build:** unpack the source code and obtain files needed to compile the software, for example, Makefiles for the cluster architecture
+4. **Build:** run the appropriate compilation tool, for example, `make` with appropriate command line options
+5. **Post-build:** store the compiled application under `/shared/ucl/apps/<APP_NAME>/<APP_VERSION>`
+6. **Clean up:** delete any temporary files created during the process
 
 ### Testing the Compiled Software
 

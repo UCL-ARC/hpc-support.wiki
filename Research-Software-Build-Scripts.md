@@ -34,8 +34,10 @@ They are documented under [UCL-RITS/rcps-buildscripts/includes](https://github.c
 They can be made available in a script with the following incantation:
 
 ```
-for i in ${includes_dir}/${list_of_scripts}; do . $i; done
+source includes/source_includes.sh
 ```
+
+This makes them depend on being run in the build scripts directory -- the `source_includes.sh` script also depends on this, so if you need to remove this restriction for some reason, you'll likely need to source each include separately.
 
 For example, in a script located in the top level of an instance of the [UCL-RITS/rcps-buildscripts](https://github.com/UCL-RITS/rcps-buildscripts) directory,
 
@@ -69,7 +71,7 @@ These may need to be incorporated into the modulefile or the user documentation.
 After the newly compiled software has been validated, it is ready to be packaged as a module and released centrally to researchers on the cluster.
 
 Ensure that the executable is stored under the appropriate directory, usually `/shared/ucl/apps/<app name>/<version>`.
-If the [`module_maker`](https://github.com/UCL-RITS/rcps-buildscripts/tree/ccc38bed942d448fd13d3bc0e0a3cba7da143aa0/includes) tool was used in the build script, then a partially-filled modulefile will have been generated during the installation.
+If one of the [`module_maker`](https://github.com/UCL-RITS/rcps-buildscripts/tree/ccc38bed942d448fd13d3bc0e0a3cba7da143aa0/includes) tools has been used in the build script, then a partially-filled modulefile will have been generated during the installation.
 If not, write a new modulefile following prior examples.
 Modulefile documentation is available at `/shared/ucl/apps/modules/3.2.6/Modules/3.2.6/man/man4/modulefile.4`.
 

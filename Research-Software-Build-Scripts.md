@@ -21,13 +21,14 @@ Software is installed on the clusters using bash scripts.
 A new build script may be developed based on existing scripts in the [UCL-RITS/rcps-buildscripts](https://github.com/UCL-RITS/rcps-buildscripts) repository for different versions of the same software, or for different software with a similar installation process.
 For development, reference the installation instructions provided by the software documentation.
 Links to the documentation should be provided from the corresponding issue in the [UCL-RITS/rcps-buildscripts](https://github.com/UCL-RITS/rcps-buildscripts) repository.
-When running and testing build scripts on the clusters, do so as `ccspapp` to access source code and licenses.
+When running and testing build scripts on the clusters, you may do so as `ccspapp` to access source code and licenses, or as your own user.
 
 In practice, the development process may work like this:
 1. Clone the [UCL-RITS/rcps-buildscripts](https://github.com/UCL-RITS/rcps-buildscripts) repository onto the cluster
 2. Develop and test a new script
 3. Commit the new script
 4. Push the committed changes back to the repository on Github
+5. As `ccspapp`, `git pull` in `/shared/ucl/apps/build_scripts`
 
 Several tools have been developed to generate modulefiles semi-automatically during the installation.
 They are documented under [UCL-RITS/rcps-buildscripts/includes](https://github.com/UCL-RITS/rcps-buildscripts/tree/ccc38bed942d448fd13d3bc0e0a3cba7da143aa0/includes).
@@ -78,7 +79,7 @@ Modulefile documentation is available at `/shared/ucl/apps/modules/3.2.6/Modules
 To release the new software, register the modulefile.
 Clone the [UCL-RITS/rcps-modulefiles](https://github.com/UCL-RITS/rcps-modulefiles) repository, then add the new modulefile under the appropriate directory and commit the changes.
 Push the repository back to Github.
-Then use the [`/shared/ucl/apps/update_modules`](https://github.com/UCL-RITS/rcps-cluster-scripts/blob/master/update_modules) script to update the modules registry on the cluster.
+Then use the [`/shared/ucl/apps/update_modules`](https://github.com/UCL-RITS/rcps-cluster-scripts/blob/master/update_modules) script as `ccspapp` to update the modules registry on the cluster.
 
 After the software is released, update or close the corresponding issue from the [UCL-RITS/rcps-buildscripts](https://github.com/UCL-RITS/rcps-buildscripts) repository.
 Update or close any related support tickets.

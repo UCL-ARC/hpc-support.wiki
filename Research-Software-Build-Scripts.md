@@ -56,6 +56,7 @@ The outline of a build script is generally:
 6. **Clean up:** delete any temporary files created during the process
 
 A [blank example script](https://github.com/UCL-RITS/rcps-buildscripts/blob/ccc38bed942d448fd13d3bc0e0a3cba7da143aa0/blank) is provided.
+The [gromacs-2020.1_install](https://github.com/UCL-RITS/rcps-buildscripts/blob/master/gromacs-2020.1_install) and [emacs-24.5_install](https://github.com/UCL-RITS/rcps-buildscripts/blob/master/emacs-24.5_install) scripts provide two useful examples of complete scripts.
 
 ### Testing the Compiled Software
 

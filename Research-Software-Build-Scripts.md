@@ -19,8 +19,10 @@ This article documents the workflow for manually updating, building, and install
 
 Software is installed on the clusters using bash scripts.
 A new build script may be developed based on existing scripts in the [UCL-RITS/rcps-buildscripts](https://github.com/UCL-RITS/rcps-buildscripts) repository for different versions of the same software, or for different software with a similar installation process.
-For development, reference the installation instructions provided by the software documentation.
-Links to the documentation should be provided from the corresponding issue in the [UCL-RITS/rcps-buildscripts](https://github.com/UCL-RITS/rcps-buildscripts) repository.
+
+For development, reference the installation instructions provided by the software's documentation.
+Links to the software's documentation should be provided from the corresponding issue in the [UCL-RITS/rcps-buildscripts](https://github.com/UCL-RITS/rcps-buildscripts) repository.
+The [user-facing advice for installing software on the clusters](https://www.rc.ucl.ac.uk/docs/Software_Guides/Installing_Software/) may also be useful for central installations.
 When running and testing build scripts on the clusters, you may do so as `ccspapp` to access source code and licenses, or as your own user.
 
 In practice, the development process may work like this:
@@ -30,7 +32,7 @@ In practice, the development process may work like this:
 4. Push the committed changes back to the repository on Github
 5. As `ccspapp`, `git pull` in `/shared/ucl/apps/build_scripts`
 
-Several tools have been developed to generate modulefiles semi-automatically during the installation.
+Several tools have been developed to streamline the installation process.
 They are documented under [UCL-RITS/rcps-buildscripts/includes](https://github.com/UCL-RITS/rcps-buildscripts/tree/ccc38bed942d448fd13d3bc0e0a3cba7da143aa0/includes).
 They can be made available in a script with the following incantation:
 
